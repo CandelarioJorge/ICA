@@ -1,4 +1,4 @@
-import { cargarProyectos } from "./DatosProyectos.js";
+import { cargarDatos } from "./Datos.js";
 
 const lista = document.querySelector("#lista-proyectos");
 const estado = document.querySelector("#estado-proyectos");
@@ -118,21 +118,23 @@ function crearTarjeta(proyecto, indice) {
 
 async function mostrarProyectos() {
   try {
-    const proyectos = await cargarProyectos();
+    const proyectos = await cargarDatos("proyectos");
     lista.replaceChildren(...proyectos.map(crearTarjeta));
-    lista.replaceChildren(...proyectos.map(crearTarjeta));
+
     lista.querySelectorAll(".carousel").forEach(carrusel => {
-    const instancia = bootstrap.Carousel.getOrCreateInstance(carrusel, {
+      bootstrap.Carousel.getOrCreateInstance(carrusel, {
         interval: 2500,
         pause: "hover",
         ride: "carousel"
+      });
     });
 
-    instancia.cycle();
-    });
-    estado.textContent = proyectos.length ? "" : "Aún no hay proyectos publicados.";
+    estado.textContent = proyectos.length
+      ? ""
+      : "Aún no hay proyectos publicados.";
   } catch (error) {
-    estado.textContent = "No se pudieron cargar los proyectos. Intenta recargar la página.";
+    estado.textContent =
+      "No se pudieron cargar los proyectos. Intenta recargar la página.";
     console.error("Error al mostrar los proyectos del ICA:", error);
   }
 }
